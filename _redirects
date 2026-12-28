@@ -1,13 +1,68 @@
 # One official home page
-/home              /                 301!
-/home/             /                 301!
+/home                          /                        301!
 
-# Earlier site addresses that other sites still link to (/tega-cay/ is handled by pretty URLs)
-/tutoring-sessions /                 301!
+# --- Old test prep addresses ---
+/sat-act-prep                  /test-prep               301!
+/sat-act-test-prep             /test-prep               301!
+/uncategorized/easy-ways-to-prepare-for-the-sat-act-test                                   /test-prep  301!
+/uncategorized/sat-act-prep-when-is-the-best-time-to-start-and-how-lazar-center-can-help   /test-prep  301!
+/tag/college-test-prep         /test-prep               301!
+/tag/sat-test-prep             /test-prep               301!
+/tag/sat-act-test-prep         /test-prep               301!
+/tag/sat-tutor                 /test-prep               301!
+/tag/act-tutor                 /test-prep               301!
+/tag/sat-class                 /test-prep               301!
+/tag/act-class                 /test-prep               301!
+/tag/sat-exam                  /test-prep               301!
+/tag/act-exam                  /test-prep               301!
+/tag/college-entrance-exam     /test-prep               301!
+/tag/college-admission-counselor /test-prep             301!
+/tag/testing-advice            /test-prep               301!
 
-# Old WordPress paths
-/wp-content/*      /                 301
-/wp-admin/*        /                 301
+# --- Old center addresses ---
+/locations/charlotte           /charlotte               301!
+/locations/tega-cay            /tega-cay                301!
+/locations/fort-mill           /fort-mill               301!
+/tegacay                       /tega-cay                301!
+/fortmill                      /fort-mill               301!
+/tag/charlotte                 /charlotte               301!
+/tag/myers-park                /charlotte               301!
+/tag/tega-cay                  /tega-cay                301!
 
-# Old test prep address (linked from the retired tegacay subdomain)
-/sat-act-prep      /test-prep        301!
+# --- Tutoring (now a section of the home page) ---
+/tutoring                      /#programs               301!
+/tutoring-sessions             /#programs               301!
+/blog                          /#programs               301!
+/uncategorized/executive-functioning-skills-staying-organized-completing-assignments-and-how-lazar-center-supports-your-child  /#programs  301!
+/uncategorized/preparing-for-tests-effective-studying-and-how-lazar-center-supports-your-child  /#programs  301!
+/uncategorized/lazar-center-tutoring-beyond-homework-help  /#programs  301!
+/uncategorized/best-time-to-hire-a-tutor                   /#programs  301!
+/category/*                    /#programs               301!
+/tag/*                         /#programs               301!
+
+# --- Contact, team, reviews (now sections of the home page) ---
+/contact                       /#schedule               301!
+/contact-us                    /#schedule               301!
+/calendar                      /#schedule               301!
+/about                         /#directors              301!
+/about-us                      /#directors              301!
+/our-professionals             /#directors              301!
+/author/*                      /#directors              301!
+/reviews                       /#testimonials           301!
+/testimonials                  /#testimonials           301!
+/gallery                       /#inside                 301!
+
+# --- Register and careers ---
+/registration                  /register                301!
+/spring-registration-2019      /register                301!
+/careers-page                  /careers                 301!
+
+# --- Broken doubled links from the old site ---
+/lazarcenter.com/about         /#directors              301!
+/lazarcenter.com/contact       /#schedule               301!
+/lazarcenter.com/tutoring      /#programs               301!
+/lazarcenter.com/test-prep     /test-prep               301!
+
+# --- Old WordPress system paths ---
+/wp-content/*                  /                        301
+/wp-admin/*                    /                        301
