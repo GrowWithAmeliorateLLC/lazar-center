@@ -66,3 +66,16 @@
 # --- Old WordPress system paths ---
 /wp-content/*                  /                        301
 /wp-admin/*                    /                        301
+
+# --- Retired staff bios and social pages ---
+/allison                       /#directors              301!
+/caitlyn                       /#directors              301!
+/betsy                         /#directors              301!
+/lauren                        /#directors              301!
+/carson                        /#directors              301!
+/matthew                       /#directors              301!
+/bella                         /#directors              301!
+/social                        /                        301!
+/social-wall                   /                        301!
+/social-posts                  /                        301!
+/partners                      /                        301!
