@@ -27,15 +27,28 @@ export default async (req) => {
   const allowed = ["firstName", "lastName", "name", "email", "phone", "source", "tags", "customFields", "address1", "city", "state", "postalCode"];
   const payload = { locationId: LOCATION_ID };
   for (const k of allowed) if (body[k] !== undefined) payload[k] = body[k];
-  if (!Array.isArray(payload.tags)) payload.tags = [];
-  payload.tags.push("website-lazarcenter");
+  const tags = [...(Array.isArray(body.tags) ? body.tags : []), "website-lazarcenter"];
+  delete payload.tags;
 
-  const res = await fetch("https://services.leadconnectorhq.com/contacts/upsert", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + pit, Version: "2021-07-28", "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
-  });
+  const headers = { Authorization: "Bearer " + pit, Version: "2021-07-28", "Content-Type": "application/json", Accept: "application/json" };
+  const api = "https://services.leadconnectorhq.com/contacts/";
+
+  // 1. Create or update the contact WITHOUT tags. Upsert replaces every tag on an existing
+  //    contact, which would strip tags like "enrolled" from a current family.
+  const res = await fetch(api + "upsert", { method: "POST", headers, body: JSON.stringify(payload) });
   const text = await res.text();
+  if (!res.ok) return new Response(text, { status: res.status, headers: cors(origin) });
+
+  // 2. Add this form's tags on top of whatever is already there. These tags start the GHL workflows.
+  let id;
+  try { id = JSON.parse(text).contact?.id; } catch {}
+  if (!id) return new Response(JSON.stringify({ error: "no contact id" }), { status: 502, headers: cors(origin) });
+  let tagRes;
+  for (let i = 0; i < 2; i++) {
+    tagRes = await fetch(api + id + "/tags", { method: "POST", headers, body: JSON.stringify({ tags }) });
+    if (tagRes.ok) break;
+  }
+  if (!tagRes.ok) return new Response(JSON.stringify({ error: "tagging failed" }), { status: 502, headers: cors(origin) });
   return new Response(text, { status: res.status, headers: cors(origin) });
 };
 
