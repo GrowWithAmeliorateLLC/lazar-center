@@ -2012,6 +2012,7 @@ const LAZAR_CONFIG = {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    e.stopPropagation(); /* one count per lead: keeps GA4's automatic form_submit from firing too */
     if (form.website && form.website.value !== '') return;
 
     if (!validate()) {

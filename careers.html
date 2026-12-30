@@ -2577,6 +2577,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   /* ---------- submit ---------- */
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    e.stopPropagation(); /* one count per lead: keeps GA4's automatic form_submit from firing too */
     // Honeypot check — bots fill all visible fields including the hidden one
     if (form.elements.hp_website.value !== '') return;
     // Required fields
@@ -2598,6 +2599,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         catch (err) { console.warn('Résumé upload failed, continuing without it:', err); }
       }
       await createContact(resumeUrl);
+
+      /* GA4 only. Own event name so job applicants never count as Google Ads leads. */
+      window.dataLayer = window.dataLayer || [];
+      (function() { window.dataLayer.push(arguments); })('event', 'careers_submit', {
+        send_to:  'G-D1RS7D5TFF',
+        location: form.elements.location.value
+      });
 
       // Show success state
       form.classList.add('hidden');

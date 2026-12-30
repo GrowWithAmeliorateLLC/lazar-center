@@ -1955,6 +1955,7 @@ const LAZAR_CONFIG = {
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    e.stopPropagation(); /* one count per lead: keeps GA4's automatic form_submit from firing too */
     if (form.website && form.website.value !== '') {
       console.log('Honeypot triggered — silent reject.');
       return;
@@ -1975,6 +1976,19 @@ const LAZAR_CONFIG = {
       } else {
         await new Promise(r => setTimeout(r, 700));
       }
+      /* === Push form_submit to dataLayer for GTM → GA4 → Google Ads === */
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event:         'form_submit',
+        location:      form.loc.value,
+        student_grade: form.grade.value,
+        subject_area:  Array.from(form.querySelectorAll('.subject-chips input:checked')).map(i => i.value).join(', '),
+        value:         1,
+        user_data: {
+          email_address: form.parentEmail.value.trim().toLowerCase(),
+          phone_number:  toE164(form.parentPhone.value)
+        }
+      });
       const formIntro = document.getElementById('formIntro');
       const formGrid  = document.querySelector('.form-grid');
       form.style.display = 'none';
